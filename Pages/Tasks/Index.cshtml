@@ -1,0 +1,51 @@
+@page
+@model TaskManagerApp.Pages.Tasks.IndexModel
+
+<h1>Задачи</h1>
+
+<a asp-page="Create" class="btn btn-primary mb-3">Добавить задачу</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Задача</th>
+            <th>Статус</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var task in Model.Tasks)
+{
+    <tr>
+        <td style="@(task.IsCompleted ? "text-decoration:line-through" : "")">
+            @task.Title
+        </td>
+        <td>
+            @if (task.IsCompleted)
+            {
+                <span class="text-success">Выполнено</span>
+            }
+            else
+            {
+                <span class="text-warning">Не выполнено</span>
+            }
+        </td>
+        <td>
+            <form method="post" asp-page-handler="Toggle" style="display:inline">
+                <input type="hidden" name="id" value="@task.Id" />
+                <button class="btn btn-sm btn-success">✔</button>
+            </form>
+
+            <a asp-page="Edit" asp-route-id="@task.Id"
+               class="btn btn-sm btn-secondary">✏️</a>
+
+            <form method="post" asp-page-handler="Delete" style="display:inline"
+                  onsubmit="return confirm('Удалить задачу?');">
+                <input type="hidden" name="id" value="@task.Id" />
+                <button class="btn btn-sm btn-danger">🗑</button>
+            </form>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,17 @@
+@page
+@model TaskManagerApp.Pages.Tasks.CreateModel
+
+<h1>Добавить задачу</h1>
+
+<form method="post">
+    <div>
+        <input asp-for="TaskItem.Title" />
+        <span asp-validation-for="TaskItem.Title"></span>
+    </div>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
